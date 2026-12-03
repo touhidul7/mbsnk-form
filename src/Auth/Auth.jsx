@@ -3,13 +3,12 @@ import Dashboard from "../StudentPanel/Dashboard";
 import Login from "../StudentPanel/Login";
 import toast, { Toaster } from "react-hot-toast";
 import axios from "axios";
+import { backendApiUrl } from "../config/api";
 
 const Auth = () => {
   const [user, setUser] = useState(null);
   const [data,setData] = useState([])
   // login handler
-  const backendApiUrl = import.meta.env.VITE_API_BASE_URL;
-
   function handleLogin({ username }) {
 
     axios.get(`${backendApiUrl}/students/admission/${username}`)

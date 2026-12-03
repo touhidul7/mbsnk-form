@@ -6,12 +6,12 @@ import InputField from "../Components/InputField";
 import axios from "axios";
 import toast from "react-hot-toast";
 import jsPDF from "jspdf";
+import { backendApiUrl } from "../config/api";
 
 const PayFee = () => {
   const [studentID, setStudentID] = useState("");
   const [date, setDate] = useState("");
   const [submitData, setSubmitData] = useState(false);
-  const backendApiUrl = import.meta.env.VITE_API_BASE_URL;
   console.log(date);
 
   const [result, setResult] = useState("");
@@ -201,7 +201,7 @@ const PayFee = () => {
     try {
       setResult("Sending...");
 
-      const response = await fetch("http://api.web3forms.com/submit", {
+      const response = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
         body: web3FormData,
       });

@@ -6,6 +6,7 @@ import SelectField from "./Components/SelectField";
 import FormSection from "./Components/FormSection";
 import toast, { Toaster } from "react-hot-toast";
 import axios from "axios";
+import { backendApiUrl } from "./config/api";
 
 const App = () => {
   const [formData, setFormData] = useState({});
@@ -13,7 +14,6 @@ const App = () => {
   const [invoiceNumber, setInvoiceNumber] = useState("");
   const [result, setResult] = useState("");
 
-  const backendApiUrl = import.meta.env.VITE_API_BASE_URL;
   /*  */
   const [classes, setClasses] = useState([]); // State to store the fetched data
   const [error, setError] = useState(null); // State to handle any errors

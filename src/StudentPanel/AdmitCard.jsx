@@ -10,6 +10,7 @@ import axios from "axios";
 import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
 import InputField from "../Components/InputField";
+import { backendApiUrl } from "../config/api";
 
 const AdmitCard = () => {
   const { data } = useOutletContext();
@@ -21,7 +22,6 @@ const AdmitCard = () => {
   const [feeStatus, setFeeStatus] = useState();
   const [error, setError] = useState();
 
-  const backendApiUrl = import.meta.env.VITE_API_BASE_URL;
   const backendFileUrl = import.meta.env.VITE_FILE_BASE_URL;
   /* Term Name Input */
   const handleInputChange = (e) => {

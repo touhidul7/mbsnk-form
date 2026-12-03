@@ -1,13 +1,13 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import axios from "axios";
 import { useEffect, useState } from "react";
+import { backendApiUrl } from "../config/api";
 
 const NoticeBoard = () => {
   const docimage = "https://cdn-icons-png.flaticon.com/128/2991/2991108.png";
   const downloadicon = "https://cdn-icons-png.flaticon.com/128/9131/9131795.png";
   const [noticeboard,setNoticeboard] = useState([])
 
-  const backendApiUrl = import.meta.env.VITE_API_BASE_URL;
   const backendFileUrl = import.meta.env.VITE_FILE_BASE_URL;
   // const API_KEY = import.meta.env.VITE_REACT_APP_API_KEY;
 

@@ -6,9 +6,9 @@ import "./testimonial.css";
 import { useEffect, useState } from "react";
 import axios from "axios";
 import toast from "react-hot-toast";
+import { backendApiUrl } from "../config/api";
 
 const Testmn = () => {
-  const backendApiUrl = import.meta.env.VITE_API_BASE_URL;
   const { data } = useOutletContext();
 
   /* --------------------------------------------------- */

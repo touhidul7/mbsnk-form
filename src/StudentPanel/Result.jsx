@@ -8,6 +8,7 @@ import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
 import { RiDownload2Fill } from "react-icons/ri";
 import { useOutletContext } from "react-router-dom";
+import { backendApiUrl } from "../config/api";
 
 const Result = () => {
   const [results, setResults] = useState();
@@ -15,8 +16,6 @@ const Result = () => {
 
   const { data } = useOutletContext();
   console.log(results);
-
-  const backendApiUrl = import.meta.env.VITE_API_BASE_URL;
 
   const calculateGrade = (marks) => {
     if (marks >= 80) return "A+";
