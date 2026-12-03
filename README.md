@@ -1,19 +1,14 @@
 # MBSNK Admission Form
 
-The browser sends API requests to the same-origin `/api/proxy` Vercel function.
-The function forwards supported routes to Laravel and adds the API key on the
-server, so the key is not included in the frontend bundle.
+The browser calls the Laravel API directly. Configure the Vite environment
+variables in the Vercel project:
 
-Configure these variables in the Vercel project settings for every deployment
-environment:
+- `VITE_API_BASE_URL`: `https://mbsnadmin.aliruddro.digital/api`
+- `VITE_FILE_BASE_URL`: `https://mbsnadmin.aliruddro.digital`
 
-- `LARAVEL_API_BASE_URL`: Laravel API base URL, for example
-  `https://mbsnadmin.aliruddro.digital/api`
-- `LARAVEL_API_KEY`: a key that exists in the Laravel server's `api_keys` table
+These values are public URLs, not secrets. Do not put an API key in a `VITE_`
+variable because Vite embeds those values in the browser bundle.
 
-Do not use a `VITE_` prefix for the API key. Vite exposes `VITE_` variables to
-the browser.
-
-`VITE_FILE_BASE_URL` remains the base URL for downloadable files. The deployed
-frontend routes all Laravel API calls through the Vercel function; local
-development continues to use `VITE_API_BASE_URL`.
+Laravel CORS must allow `https://mbsnk.vercel.app`. Student admission, fee,
+and result endpoints remain protected on the Laravel server; do not make those
+routes public without adding proper user authentication.

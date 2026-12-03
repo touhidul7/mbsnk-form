@@ -9,7 +9,6 @@ const NoticeBoard = () => {
   const [noticeboard,setNoticeboard] = useState([])
 
   const backendFileUrl = import.meta.env.VITE_FILE_BASE_URL;
-  // const API_KEY = import.meta.env.VITE_REACT_APP_API_KEY;
 
   useEffect(()=>{
     axios.get(`${backendApiUrl}/getResult`)
