@@ -48,12 +48,29 @@ export const config = {
 };
 
 export default async function handler(request, response) {
+  const incomingUrl = new URL(request.url, "http://localhost");
   const rawPath = request.query.path;
-  const segments = Array.isArray(rawPath)
-    ? rawPath
-    : typeof rawPath === "string"
-      ? [rawPath]
-      : [];
+  let segments;
+
+  if (Array.isArray(rawPath)) {
+    segments = rawPath;
+  } else if (typeof rawPath === "string") {
+    segments = [rawPath];
+  } else {
+    const pathPrefix = "/api/proxy/";
+    const encodedPath = incomingUrl.pathname.startsWith(pathPrefix)
+      ? incomingUrl.pathname.slice(pathPrefix.length)
+      : "";
+
+    try {
+      segments = encodedPath
+        ? encodedPath.split("/").map((segment) => decodeURIComponent(segment))
+        : [];
+    } catch {
+      response.status(400).json({ message: "Invalid API route encoding." });
+      return;
+    }
+  }
 
   if (
     segments.length === 0 ||
@@ -95,7 +112,6 @@ export default async function handler(request, response) {
     }
   }
 
-  const incomingUrl = new URL(request.url, "http://localhost");
   const upstreamUrl = new URL(
     `${backendBaseUrl}/${segments.map(encodeURIComponent).join("/")}`
   );
